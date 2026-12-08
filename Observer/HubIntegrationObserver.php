@@ -34,12 +34,12 @@ class HubIntegrationObserver implements ObserverInterface
             return;
         }
 
-        $pagarmeGlobalFields = $configData['groups']['pagarme_pagarme']['groups']['pagarme_pagarme_global']['fields'];
-        $integrationUseDefault = 0;
-
-        if (array_key_exists('hub_integration', $pagarmeGlobalFields)) {
-            $integrationUseDefault = $pagarmeGlobalFields['hub_integration']['inherit'];
+        if (!isset($configData['groups']['pagarme_pagarme']['groups']['pagarme_pagarme_global']['fields'])) {
+            return;
         }
+
+        $pagarmeGlobalFields = $configData['groups']['pagarme_pagarme']['groups']['pagarme_pagarme_global']['fields'];
+        $integrationUseDefault = $pagarmeGlobalFields['hub_integration']['inherit'] ?? 0;
 
         if ($integrationUseDefault === '1') {
             $this->hubCommand->uninstallCommand();
